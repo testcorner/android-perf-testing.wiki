@@ -104,7 +104,7 @@ Prerequisites:請先安裝
 
 4. 輸入`Repository URL`
 
-5. `Post build action`點選`Publish JUnit test result report`
+5. `Post build action`點選`Publish jUnit test result report`
 
 6. `Test report XML`輸入`results.xml`
 
