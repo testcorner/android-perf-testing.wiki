@@ -83,3 +83,31 @@ public static void teardownClass(){
   //complete your teardown here
 }
 ```
+
+###Step6.
+再將此專案commit push,以Fork的方式建立Repository在自己的帳號底下.
+
+###Step7.
+Prerequisites:請先安裝
+  * jUnit plugin
+
+  * Measurement plot plugin
+
+  * Test Results Analyzer Plugin
+
+於Jenkins建立一個"Free-style Software Project" 
+1. `#General`勾選`GitHub project`
+
+2. `Project url`填寫該專案url.
+
+3. `Source Code Management`點選`Git`
+
+4. 輸入`Repository URL`
+
+5. `Post build action`點選`Publish JUnit test result report`
+
+6. `Test report XML`輸入`results.xml`
+
+7. `Additional test report features`新增`measurement plots`
+
+8. Apply 之後 Save
