@@ -21,7 +21,7 @@ Smoothness、response-time等等訊息,並且整合CI/CD Service,將訊息圖表
 ###Step2. 
 輸入指令`git clone https://github.com/testcorner/android-perf-testing.git`取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
 
-[![Path.png](https://s3.postimg.org/qo50nwwfn/Path.png)](https://postimg.org/image/ad4wrljxr/)
+[[images/path.png]]
 
 ###Step3. 
 取得欲測試之應用程式之package name,並且將其填入`Config.java`裡
