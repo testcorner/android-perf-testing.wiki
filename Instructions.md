@@ -96,6 +96,7 @@ Prerequisites:請先安裝
   * Test Results Analyzer Plugin
 
 於Jenkins建立一個"Free-style Software Project" 
+
 1. `#General`勾選`GitHub project`
 
 2. `Project url`填寫該專案url.
