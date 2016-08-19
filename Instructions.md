@@ -1,17 +1,17 @@
 #說明
 
-此專案旨在於沒有source code的情況下,可以自動化做App性能測試,並且收集CPU、GPU、
-Smoothness、response-time等等訊息,並且整合CI/CD Service,將訊息圖表化。
+此專案旨在於沒有 source code 的情況下,可以自動化做 App 性能測試,並且收集 CPU、GPU、
+Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖表化。
 
 #使用需求
 
 * 需用實機測試,不可使用虛擬機。
 
-* 裝置版本:Android 6.0以上。
+* 裝置版本: Android 6.0 以上。
 
-* 限制:**HTC系列** 無法正確執行Systrace取得資訊、**Nexus系列** 無法取得DUMP權限。
+* 限制:**HTC系列** 無法正確執行 Systrace 取得資訊、**Nexus系列** 無法取得 DUMP 權限。
 
-* 此測試僅能使用UIAutomator Library,並不支援Espresso。
+* 此測試僅能使用 UIAutomator Library, 並不支援 Espresso。
 
 #使用步驟
 
@@ -19,12 +19,12 @@ Smoothness、response-time等等訊息,並且整合CI/CD Service,將訊息圖表
 請於測試裝置上自行安裝欲測試的應用程式。
 
 ###Step2. 
-輸入指令`git clone https://github.com/testcorner/android-perf-testing.git`取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
+輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
 
 [[images/path.png]]
 
 ###Step3. 
-取得欲測試之應用程式之package name,並且將其填入`Config.java`裡
+取得欲測試之應用程式之 package name,並且將其填入 `Config.java` 裡
 ```java
 public static final String TARGET_PACKAGE_NAME="package name"
 ```
@@ -50,7 +50,7 @@ public void testcase(){
 ```
 
 ###Step5. 
-於`PerfTestTemplate.java`裡將測試前的執行動作(Setup)放在
+於 `PerfTestTemplate.java` 裡將測試前的執行動作 (Setup) 放在
 ```java
 @BeforeClass 
 public static void setupClass(){
@@ -59,7 +59,7 @@ public static void setupClass(){
 ```
 裡，如開啟APP。
 
-欲測試的 **Test method/case** 放在`@Test`裡,並且於測試範圍前後設置`@Rule`的起始點與結束點,取得該範圍內的數據。
+欲測試的 **Test method/case** 放在 `@Test` 裡,並且於測試範圍前後設置 `@Rule` 的起始點與結束點,取得該範圍內的數據。
 ```java
 @Test 
 public void testCase(){
@@ -76,7 +76,7 @@ public void testCase(){
   mGetExecutionTime.end();  
 }
 ```
-所有 **Test method/case** 結束後的共同執行動作(teardownClass)放在
+所有 **Test method/case** 結束後的共同執行動作 (teardownClass) 放在
 ```java
 @AfterClass
 public static void teardownClass(){
@@ -85,30 +85,30 @@ public static void teardownClass(){
 ```
 
 ###Step6.
-再將此專案commit push,以Fork的方式建立Repository在自己的帳號底下.
+再將此專案 commit push, 以 Fork 的方式建立 Repository 在自己的帳號底下.
 
 ###Step7.
-Prerequisites:請先安裝
+Prerequisites: 請先安裝
   * jUnit plugin
 
   * Measurement plot plugin
 
   * Test Results Analyzer Plugin
 
-於Jenkins建立一個"Free-style Software Project" 
+於 Jenkins 建立一個 "Free-style Software Project" 
 
-1. `#General`勾選`GitHub project`
+1. `#General` 勾選 `GitHub project`
 
-2. `Project url`填寫該專案url.
+2. `Project url` 填寫該專案 url.
 
-3. `Source Code Management`點選`Git`
+3. `Source Code Management` 點選 `Git`
 
-4. 輸入`Repository URL`
+4. 輸入 `Repository URL`
 
-5. `Post build action`點選`Publish jUnit test result report`
+5. `Post build action` 點選 `Publish jUnit test result report`
 
-6. `Test report XML`輸入`results.xml`
+6. `Test report XML` 輸入 `results.xml`
 
-7. `Additional test report features`新增`measurement plots`
+7. `Additional test report features` 新增 `measurement plots`
 
 8. Apply 之後 Save
