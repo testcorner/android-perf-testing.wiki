@@ -99,7 +99,7 @@ Prerequisites: 請先安裝
 
 1. `#General` 勾選 `GitHub project`
 
-2. `Project url` 填寫該專案 url.
+2. `Project url` 填寫該專案 url
 
 3. `Source Code Management` 點選 `Git`
 
