@@ -16,7 +16,11 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 #使用步驟
 
 ###Step1. 
-請於測試裝置上自行安裝欲測試的應用程式。
+ * 請於測試裝置上自行安裝欲測試的應用程式。
+
+ * 請利用 ` adb over wifi ` 方式連結手機
+
+ * 於 Terminal 輸入 ` adb connect 裝置 IP 位址 `
 
 ###Step2. 
 輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
