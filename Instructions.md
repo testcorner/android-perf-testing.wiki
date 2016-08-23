@@ -25,7 +25,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
  * 查詢裝置 IP 位址 ` adb -s 裝置名稱 shell ip -f inet addr show wlan0 `。
 
- * 於 Terminal 輸入 ` adb connect 裝置 IP 位址 `。
+ * 輸入 ` adb connect 裝置 IP 位址 ` 開始連結。
 
 ###Step2. 
 輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
