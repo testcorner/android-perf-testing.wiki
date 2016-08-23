@@ -105,10 +105,14 @@ Prerequisites: 請先安裝
 
 4. 輸入 `Repository URL`
 
-5. `Post build action` 點選 `Publish jUnit test result report`
+5. 點選 `Pre Build Step` ---> `Execute Shell Script`
 
-6. `Test report XML` 輸入 `results.xml`
+6. 輸入 `./gradlew runLocalPerfTests`
 
-7. `Additional test report features` 新增 `measurement plots`
+7. `Post build action` 點選 `Publish jUnit test result report`
 
-8. Apply 之後 Save
+8. `Test report XML` 輸入 `results.xml`
+
+9. `Additional test report features` 新增 `measurement plots`
+
+10. Apply 之後 Save
