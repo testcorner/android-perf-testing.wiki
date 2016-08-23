@@ -28,18 +28,21 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
  * 輸入 ` adb connect 裝置 IP 位址 ` 開始連結。
 
 ###Step2. 
+
 輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
 
 [[images/path.png]]
 
-###Step3. 
+###Step3.
+ 
 取得欲測試之應用程式之 package name,並且將其填入 `Config.java` 裡
 ```java
 public static final String TARGET_PACKAGE_NAME="package name"
 ```
 的字串中。
 
-###Step4. 
+###Step4.
+ 
 於
 `@Rule`中對所有 **Test method/case** 設置 Response Time、Smoothness 的標準值。
 ```java
@@ -58,7 +61,8 @@ public void testcase(){
 }
 ```
 
-###Step5. 
+###Step5.
+ 
 於 `PerfTestTemplate.java` 裡將測試前的執行動作 (Setup) 放在
 ```java
 @BeforeClass 
@@ -94,9 +98,11 @@ public static void teardownClass(){
 ```
 
 ###Step6.
+
 再將此專案 commit push, 以 Fork 的方式建立 Repository 在自己的帳號底下.
 
 ###Step7.
+
 Prerequisites: 請先安裝
   * jUnit plugin
 
