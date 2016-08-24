@@ -41,7 +41,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
  * 請使用 ` Android SDK Manager ` 下載以下 Packages：
  
-     * Android SDK-tools 23.0.3
+     * Android SDK Build-tools 23.0.3
 
      * Android SDK Platform-tools 24 
 
