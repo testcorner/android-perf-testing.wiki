@@ -118,9 +118,10 @@ public static void setupClass(){
 ```
 
 欲測試的 **Test method/case** 放在 `@Test` 裡,並且於測試範圍前後設置 ` @Rule ` 的起始點與結束點,取得該範圍內的數據。
-*如果沒有設置結束點 ` end() ` 而有設置起始點，則測試會執行至 ` @After ` 自行結束，測量範圍將從 ` begin() ` 至 ` @After `。
 
-*如果沒有設置起始點 ` begin() ` 而有設置結束點，則測試會從 ` @Before ` 執行至結束點 ` end() `，測量範圍將從 ` @Before ` 至 ` end() `。
+如果沒有設置結束點 ` end() ` 而有設置起始點，則測試會執行至 ` @After ` 自行結束，測量範圍將從 ` begin() ` 至 ` @After `。
+
+如果沒有設置起始點 ` begin() ` 而有設置結束點，則測試會從 ` @Before ` 執行至結束點 ` end() `，測量範圍將從 ` @Before ` 至 ` end() `。
 
 ```java
 @Test 
