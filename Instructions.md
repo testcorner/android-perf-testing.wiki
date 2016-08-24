@@ -58,8 +58,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
 於 PerfTestTemplate.java 中
 
   * 請先取消註解位於第45行的 ` // @PerfTest ` ----> ` @PerfTest `。
-
-  * 可自行由欲測試的 test rule,  
+ 
 
   * 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
     因此以 ` public TestRule chain = RuleChain ` 加以區別。  
