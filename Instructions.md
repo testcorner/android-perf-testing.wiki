@@ -63,7 +63,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
   * 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
     因此以 ` public TestRule chain = RuleChain ` 加以區別。  
 
-###Step4.
+###Step5.
  
 於
 `@Rule`中對所有 **Test method/case** 設置 Response Time、Smoothness 的標準值。
@@ -83,7 +83,7 @@ public void testcase(){
 }
 ```
 
-###Step5.
+###Step6.
  
 於 `PerfTestTemplate.java` 裡將測試前的執行動作 (Setup) 放在
 ```java
@@ -151,11 +151,11 @@ public static void teardownClass(){
 
 (*註 ` @AfterClass ` 可視為該次 test 總開關的 “關”，關掉app)
 
-###Step6.
+###Step7.
 
 再將此專案 commit push, 以 Fork 的方式建立 Repository 在自己的帳號底下.
 
-###Step7.
+###Step8.
 
 Prerequisites: 請先安裝
   * jUnit plugin
