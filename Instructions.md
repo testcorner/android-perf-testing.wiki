@@ -13,6 +13,8 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
 * 此測試僅能使用 UIAutomator Library, 並不支援 Espresso。
 
+* 目前只有支援單支手機測試，不支援多支手機同時測試。
+
 #What's New?
 
  * 透過 tcp over wifi 的方式執行測試。
