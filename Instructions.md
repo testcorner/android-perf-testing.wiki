@@ -17,7 +17,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
 #What's New?
 
- * 透過 tcp over wifi 的方式執行測試。
+ * 透過 adb over wifi 的方式執行測試。
 
  * 可以自訂 test case 測量的起點 ` begin() ` 以及終點 ` end() `。
 
