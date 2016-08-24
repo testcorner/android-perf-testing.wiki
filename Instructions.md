@@ -89,6 +89,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
      -----> `.around(mMeasureExecutionTime)`
 
   3. 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
+     
      因此以 ` public TestRule chain = RuleChain ` 加以區別。  
 
 ###Step5.
