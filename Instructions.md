@@ -97,16 +97,16 @@ public static final String TARGET_PACKAGE_NAME="package name"
 於
 `@Rule`中對所有 **Test method/case** 設置 Response Time、Smoothness 的標準值。
 ```java
-public EnablePostTestDumpsys mEnablePostTestDumpsys = new EnablePostTestDumpsys(Default_config);
-public GetExecutionTime mGetExecutionTime = new GetExecutionTime(Default_config);
+public EnablePostTestDumpsys mMeasureGraphicStats = new MeasureGraphicStats(Default_config);
+public GetExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(Default_config);
 ```
 
 也可於各別 **Test method/case** 中設置 Response Time、Smoothness 的標準值。
 ```java
 @Test
 public void testcase(){
-  mGetExecutionTime.setThresholdInMillis(Default_config);
-  mEnablePostTestDumpsys.setThreshold(Default_config);
+  mMeasureExecutionTime.setThresholdInMillis(Default_config);
+  mMeasureGraphicStats.setThreshold(Default_config);
 
  //complete your test case here
 }
@@ -148,14 +148,14 @@ public void testCase(){
   //do something
 
   // start
-  mEnablePostTestDumpsys.begin();
-  mGetExecutionTime.begin();
+  mMeasureGraphicStats.begin();
+  mMeasureExecutionTime.begin();
 
   // Put operations you want to measure during the test execution here.
 
   // end
-  mEnablePostTestDumpsys.end();
-  mGetExecutionTime.end();  
+  mMeasureGraphicStats.end();
+  mMeasureExecutionTime.end();  
 }
 ```
 
