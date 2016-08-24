@@ -97,8 +97,8 @@ public static final String TARGET_PACKAGE_NAME="package name"
 於
 `@Rule`中對所有 **Test method/case** 設置 Response Time、Smoothness 的標準值。
 ```java
-public EnablePostTestDumpsys mMeasureGraphicStats = new MeasureGraphicStats(Default_config);
-public GetExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(Default_config);
+public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(Default_config);
+public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(Default_config);
 ```
 
 也可於各別 **Test method/case** 中設置 Response Time、Smoothness 的標準值。
