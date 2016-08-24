@@ -35,6 +35,8 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
  * 查詢裝置 IP 位址 ` adb -s 裝置名稱 shell ip -f inet addr show wlan0 `。
 
+ * 輸入 `adb -s 裝置名稱 tcpip 5555` 開啟 TCP mode。
+
  * 輸入 ` adb connect 裝置 IP 位址 ` 開始與電腦連結。
 
 ###Step2. 
