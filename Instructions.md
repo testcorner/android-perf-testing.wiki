@@ -67,11 +67,26 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
 於 PerfTestTemplate.java 中
 
-  * 請先取消註解位於第45行的 ` // @PerfTest ` ----> ` @PerfTest `。
+  1. 請先取消註解位於第45行的 ` // @PerfTest ` ----> ` @PerfTest `。
  
+  2. 需要自行宣告欲測試的 test rule ( `PerfTestTemplate.java` 51行處可宣告)
+     * 目前可用的 test rules
+      ```
+      public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);
 
-  * 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
-    因此以 ` public TestRule chain = RuleChain ` 加以區別。  
+      public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(10);
+
+      public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.02);
+
+      ``` 
+
+    * 新增完新的 test rule 之後，須於 `public TestRule chain = RuleChain` 下
+     輸入 ` .around(新增的test rule) ` 以新增 mMeasureExecutionTime 的 test rule 為例
+
+     -----> `.around(mMeasureExecutionTime)`
+
+  3. 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
+     因此以 ` public TestRule chain = RuleChain ` 加以區別。  
 
 ###Step5.
  
