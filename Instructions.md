@@ -17,7 +17,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
 ###Step1. 
 
- * 請於測試裝置上自行安裝欲測試的應用程式。
+ * 請於測試裝置上自行安裝欲測試的手機應用程式。
 
  * 請利用 adb over wifi 方式連結手機。
 
@@ -25,12 +25,24 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
  * 查詢裝置 IP 位址 ` adb -s 裝置名稱 shell ip -f inet addr show wlan0 `。
 
- * 輸入 ` adb connect 裝置 IP 位址 ` 開始連結。
+ * 輸入 ` adb connect 裝置 IP 位址 ` 開始與電腦連結。
 
 ###Step2. 
 
-輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
+ * 輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,
 
+ * 請使用 ` Android SDK Manager ` 下載以下 Packages：
+ 
+     * Android SDK-tools 23.0.3
+
+     * Android SDK Platform-tools 24 
+
+     * Android Support Repository
+
+     * SDK Platforms Android 6.0 ( Marshmallow ) API 23
+
+ * 指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
+ 
 [[images/path.png]]
 
 ###Step3.
@@ -40,6 +52,17 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 public static final String TARGET_PACKAGE_NAME="package name"
 ```
 的字串中。
+
+###Step4.
+
+於 PerfTestTemplate.java 中
+
+  * 請先取消註解位於第45行的 ` // @PerfTest ` ----> ` @PerfTest `。
+
+  * 可自行由欲測試的 test rule,  
+
+  * 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
+    因此以 ` public TestRule chain = RuleChain ` 加以區別。  
 
 ###Step4.
  
@@ -71,8 +94,24 @@ public static void setupClass(){
 }
 ```
 裡，如開啟APP。
+(*註 ` @BeforeClass ` 可視為該次 test 總開關的 “開”，打開app)
 
-欲測試的 **Test method/case** 放在 `@Test` 裡,並且於測試範圍前後設置 `@Rule` 的起始點與結束點,取得該範圍內的數據。
+如欲改變各個 test case 的前置作業 (例如：點擊按鈕進入某個選單)，請在 ` @Before ` 套用該前置作業
+這些動作並不會納入測試量測中
+
+```java
+
+@Before
+    public void setUp() {
+        // do something
+    }
+
+```
+
+欲測試的 **Test method/case** 放在 `@Test` 裡,並且於測試範圍前後設置 ` @Rule ` 的起始點與結束點,取得該範圍內的數據。
+如果沒有設置結束點 ` end() ` 而有設置起始點，則測試會執行至 ` @After ` 自行結束，測量範圍將從 ` begin() ` 至 ` @After `。
+如果沒有設置起始點 ` begin() ` 而有設置結束點，則測試會從 ` @Before ` 執行至結束點 ` end() `，測量範圍將從 ` @Before ` 至 ` end() `。
+
 ```java
 @Test 
 public void testCase(){
@@ -89,13 +128,29 @@ public void testCase(){
   mGetExecutionTime.end();  
 }
 ```
+
+如欲改變各個 test case 的後置作業 (例如：點擊按鈕跳出某個選單)，請在 ` @After ` 套用該後置作業
+這些動作並不會納入測試量測中
+
+```java
+
+@After
+    public void tearDown() {
+
+    }
+
+```
+
 所有 **Test method/case** 結束後的共同執行動作 (teardownClass) 放在
+
 ```java
 @AfterClass
 public static void teardownClass(){
   //complete your teardown here
 }
 ```
+
+(*註 ` @AfterClass ` 可視為該次 test 總開關的 “關”，關掉app)
 
 ###Step6.
 
@@ -112,22 +167,18 @@ Prerequisites: 請先安裝
 
 於 Jenkins 建立一個 "Free-style Software Project" 
 
-1. `#General` 勾選 `GitHub project`
+  1. `Source Code Management` 點選 `Git`
 
-2. `Project url` 填寫該專案 url
+  2. 輸入 `Repository URL`
 
-3. `Source Code Management` 點選 `Git`
+  3. 點選 `Add Build Step` ---> `Execute Shell`
 
-4. 輸入 `Repository URL`
+  4. 輸入 `./gradlew runLocalPerfTests`
 
-5. 點選 `Pre Build Step` ---> `Execute Shell Script`
+  5. `Post build action` 點選 `Publish jUnit test result report`
 
-6. 輸入 `./gradlew runLocalPerfTests`
+  6. `Test report XML` 輸入 `results.xml`
 
-7. `Post build action` 點選 `Publish jUnit test result report`
+  7. `Additional test report features` 新增 `measurement plots`
 
-8. `Test report XML` 輸入 `results.xml`
-
-9. `Additional test report features` 新增 `measurement plots`
-
-10. Apply 之後 Save
+  8. Apply 之後 Save
