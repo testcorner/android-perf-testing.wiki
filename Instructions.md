@@ -63,7 +63,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
      * SDK Platforms Android 6.0 ( Marshmallow ) API 23
 
- * 資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
+ * 前往該資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
  
 [[images/path.png]]
 
