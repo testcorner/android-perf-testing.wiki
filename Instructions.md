@@ -197,9 +197,13 @@ public static void teardownClass(){
 
 ###Step7.
 
-再將此專案 commit push, 以 Fork 的方式建立 Repository 在自己的帳號底下.
+測試數據會呈現於 results.xml 中。
 
 ###Step8.
+
+再將此專案 commit push, 以 Fork 的方式建立 Repository 在自己的帳號底下.
+
+###Step9.
 
 #Jenkins Setup
 
