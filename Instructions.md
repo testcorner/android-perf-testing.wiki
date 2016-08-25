@@ -33,13 +33,21 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
  * 請利用 adb over wifi 方式連結手機。
 
- * 透過 ` adb devices ` 查詢裝置名稱。
+ * 請確認手機與電腦連結於同一個網域。
+
+ * 將手機連結於電腦後，透過 ` adb devices ` 查詢裝置名稱。
 
  * 查詢裝置 IP 位址 ` adb -s 裝置名稱 shell ip -f inet addr show wlan0 `。
 
  * 輸入 `adb -s 裝置名稱 tcpip 5555` 開啟 TCP mode。
 
+   --EX--> `adb -s V2TGLMB5A1404794 tcpip 5555`
+
  * 輸入 ` adb connect 裝置 IP 位址 ` 開始與電腦連結。
+
+   --EX--> `adb connect 192.168.14.99`
+
+ * 完成以上手續後，即可拔除手機 USB 連結。
 
 ###Step2. 
 
