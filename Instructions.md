@@ -41,11 +41,11 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
  * 輸入 `adb -s 裝置名稱 tcpip 5555` 開啟 TCP mode。
 
-   --EX--> `adb -s V2TGLMB5A1404794 tcpip 5555`
+       --EX--> `adb -s V2TGLMB5A1404794 tcpip 5555`
 
  * 輸入 ` adb connect 裝置 IP 位址 ` 開始與電腦連結。
 
-   --EX--> `adb connect 192.168.14.99`
+       --EX--> `adb connect 192.168.14.99`
 
  * 完成以上手續後，即可拔除手機 USB 連結。
 
