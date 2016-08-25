@@ -62,6 +62,9 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 ###Step3.
  
 取得欲測試之應用程式之 package name,並且將其填入 `Config.java` 裡
+
+(`app/src/androidTest/java/com/google/android/perftesting/Config.java`)
+
 ```java
 public static final String TARGET_PACKAGE_NAME="package name"
 ```
