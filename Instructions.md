@@ -80,7 +80,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
       public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime();
       //測量 jank percentage
       public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats();
-      //測量 power consunmption
+      //測量 power consumption
       public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats();
 
       ``` 
