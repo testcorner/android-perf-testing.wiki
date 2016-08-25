@@ -63,7 +63,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 
      * SDK Platforms Android 6.0 ( Marshmallow ) API 23
 
- * 指向資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
+ * 資料夾路徑`app/src/androidTest/java/com/google/android/perftesting`。
  
 [[images/path.png]]
 
@@ -98,14 +98,12 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
       ``` 
 
-    * 新增完新的 test rule 之後，須於 `public TestRule chain = RuleChain` 下
+    * 新增完 test rule 之後，須於 `public TestRule chain = RuleChain` 下
      輸入 ` .around(新增的test rule) ` 以新增 mMeasureExecutionTime 的 test rule 為例
 
      -----> `.around(mMeasureExecutionTime)`
 
-  3. 因 ` ExecutionTime ` 的結果會受到其他 test case 的影響，
-     
-     因此以 ` public TestRule chain = RuleChain ` 加以區別。  
+  3. `RuleChain`：排序 test rules, 排越下面的 test rule 測量越精準，越不受其他 test rule 影響。   
 
 ###Step5.
  
