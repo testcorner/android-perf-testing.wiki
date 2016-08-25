@@ -83,6 +83,8 @@ public static final String TARGET_PACKAGE_NAME="package name"
 於 PerfTestTemplate.java 中
 
   1. 請先取消註解位於第45行的 ` // @PerfTest ` ----> ` @PerfTest `。
+     
+     測試只會執行有` @PerfTest `標記的 class。
  
   2. 需要自行宣告欲測試的 test rule ( `PerfTestTemplate.java` 51行處可宣告)
      * 目前可用的 test rules
@@ -201,7 +203,7 @@ public static void teardownClass(){
 
 ###Step8.
 
-Jenkins Setup
+#Jenkins Setup
 
 Prerequisites: 請先安裝
   * jUnit plugin
