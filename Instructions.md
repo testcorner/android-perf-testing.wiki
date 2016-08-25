@@ -28,6 +28,7 @@ Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖
 ###Step1. 
 
  * 請於測試裝置上自行安裝欲測試的手機應用程式。
+   (於 Google Play 安裝該手機應用程式)
 
  * 請利用 adb over wifi 方式連結手機。
 
