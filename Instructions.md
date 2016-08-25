@@ -1,6 +1,6 @@
 #說明
 
-此專案旨在於沒有 source code 的情況下,可以自動化做 App 性能測試,並且收集 CPU、GPU、
+此專案旨在於沒有 source code 的情況下,可以自動化運用 tcp over wifi 的方式做 App 性能測試,並且收集 CPU、GPU、
 Smoothness、response-time 等等訊息,並且整合 CI/CD Service, 將訊息圖表化。
 
 #使用需求
