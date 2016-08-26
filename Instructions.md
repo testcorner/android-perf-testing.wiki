@@ -98,6 +98,11 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
       ``` 
 
+    * 可以設定各個 test rule 的 threshold 
+      --EX-->  `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
+
+    * 各個 test case 也可以另行設定該test case 適用的 test rule。
+
     * 新增完 test rule 之後，須於 `public TestRule chain = RuleChain` 下
      輸入 ` .around(新增的test rule) ` 以新增 mMeasureExecutionTime 的 test rule 為例
 
