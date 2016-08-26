@@ -90,11 +90,11 @@ public static final String TARGET_PACKAGE_NAME="package name"
      * 目前可用的 test rules
       ```java
       //測量 response time
-      public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime();
+      public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);
       //測量 jank percentage
-      public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats();
+      public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(13);
       //測量 power consumption
-      public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats();
+      public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.03);
 
       ``` 
 
