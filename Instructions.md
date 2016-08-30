@@ -89,14 +89,46 @@ public static final String TARGET_PACKAGE_NAME="package name"
   2. 需要自行宣告欲測試的 test rule ( `PerfTestTemplate.java` 51行處可宣告)
      * 目前可用的 test rules
       ```java
-      //測量 response time
+      //測量該應用程式在執行某動作的時間
       public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);
-      //測量 jank percentage
+      //測量應用程式的畫面流暢度
       public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(13);
-      //測量 power consumption
+      //測量該應用程式在特定時間內耗電量
       public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.03);
 
       ``` 
+      * 引用 rule 的 sample code
+
+        1. 測量應用程式的畫面流暢度 Janky Frames
+
+            --EX-->:
+                    ```java
+
+                     @Test
+                     public void Smoothness() throws InterruptedException {
+                         // Put operations you want to measure during the test execution here.
+
+                         // Initialize UiDevice instance
+                         mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+
+                         mMeasureGraphicStats.begin();
+
+                         int displayWidth = mDevice.getDisplayWidth();
+                         int displayHeight = mDevice.getDisplayHeight();
+                         //scroll view
+                         for (int i = 0; i <= 4; i++) {
+                             mDevice.swipe(displayWidth / 2, (int) (displayHeight* .9),
+                                     displayWidth / 2, (int)(displayHeight* .25), 20);
+
+                             //Thread.sleep(2000);
+                         }
+
+                         mMeasureGraphicStats.end();
+                     }
+                    
+                    ``` 
+
+                     
 
     * 可以設定各個 test rule 的 threshold 
       --EX-->  `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
@@ -108,7 +140,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
      -----> `.around(mMeasureExecutionTime)`
 
-  3. `RuleChain`：排序 test rules，排越下面的 test rule 先測量，結果越精準，越不受其他 test rule 影響。   
+  3. `RuleChain`：排序 test rules，排越下面的 test rule 先測量，結果越精準，越不受其他放在上層的 test rule 影響。   
 
 ###Step5.
  
@@ -201,6 +233,8 @@ public static void teardownClass(){
 (*註 ` @AfterClass ` 可視為該次 test 總開關的 “關”，關掉app)
 
 ###Step7.
+
+如果測試遇到建置錯誤 
 
 測試數據會呈現於 results.xml 中。
 
