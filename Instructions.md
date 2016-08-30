@@ -80,6 +80,110 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
 ###Step4.
 
+Sample code of whole performance test
+
+```java
+
+@PerfTest
+public class MyPerfTest {
+    private static final int LAUNCH_TIMEOUT = 5000;
+
+    private UiDevice mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+
+    public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.05);
+    public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(9000);
+    public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(20);
+
+    @Rule
+    public TestRule chain = RuleChain
+            .outerRule(mMeasureGraphicStats)
+            .around(mMeasureBatteryStats)
+            .around(mMeasureExecutionTime);
+
+
+    @Before
+    public void setUp() {
+        // Open the app
+        Context context = InstrumentationRegistry.getContext();
+        final Intent intent = context.getPackageManager()
+                .getLaunchIntentForPackage(Config.TARGET_PACKAGE_NAME);
+
+        // Clear out any previous instances
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        context.startActivity(intent);
+
+        // Wait for the view to appear
+        UiDevice device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device.wait(Until.hasObject(By.pkg(Config.TARGET_PACKAGE_NAME).depth(0)), LAUNCH_TIMEOUT);
+    }
+
+    @Test
+    public void PowerConsumption() throws InterruptedException {
+        // Put operations you want to measure during the test execution here.
+
+        // Initialize UiDevice instance
+        mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+
+        mMeasureBatteryStats.setpowerUseThresholdMah(0.01);
+
+        int displayWidth = mDevice.getDisplayWidth();
+        int displayHeight = mDevice.getDisplayHeight();
+        //scroll view
+        for (int i = 0; i <= 7; i++) {
+            mDevice.swipe(displayWidth / 2, (int) (displayHeight* .9),
+                    displayWidth / 2, (int)(displayHeight* .25), 20);
+
+            Thread.sleep(3000);
+        }
+
+        mMeasureBatteryStats.end();
+    }
+
+    @Test
+    public void ResponseTime() throws InterruptedException {
+        // Put operations you want to measure during the test execution here.
+
+        // Initialize UiDevice instance
+        mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+
+        mMeasureExecutionTime.begin();
+
+        mDevice.findObject(By.text("類型")).click();
+        mDevice.wait(Until.hasObject(By.text("華語")), LAUNCH_TIMEOUT);
+
+        mMeasureExecutionTime.end();
+    }
+
+
+    @Test
+    public void Smoothness() throws InterruptedException {
+        // Put operations you want to measure during the test execution here.
+
+        // Initialize UiDevice instance
+        mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+
+        mMeasureGraphicStats.begin();
+
+        int displayWidth = mDevice.getDisplayWidth();
+        int displayHeight = mDevice.getDisplayHeight();
+        //scroll view
+        for (int i = 0; i <= 4; i++) {
+            mDevice.swipe(displayWidth / 2, (int) (displayHeight* .9),
+                    displayWidth / 2, (int)(displayHeight* .25), 20);
+
+            //Thread.sleep(2000);
+        }
+
+        mMeasureGraphicStats.end();
+    }
+
+
+
+}
+
+```
+
+
 於 PerfTestTemplate.java 中
 
   1. 請先取消註解位於第45行的 ` // @PerfTest ` ----> ` @PerfTest `。
@@ -97,6 +201,36 @@ public static final String TARGET_PACKAGE_NAME="package name"
       public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.03);
 
       ``` 
+       * 引用 rule 的 sample code
+
+         1. 測量應用程式的畫面流暢度 Janky Frames
+            ```java
+
+             @Test
+             public void Smoothness() throws InterruptedException {
+                 // Put operations you want to measure during the test execution here.
+
+                 // Initialize UiDevice instance
+                 mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+
+                 mMeasureGraphicStats.begin();
+
+                 int displayWidth = mDevice.getDisplayWidth();
+                 int displayHeight = mDevice.getDisplayHeight();
+                 //scroll view
+                 for (int i = 0; i <= 4; i++) {
+                     mDevice.swipe(displayWidth / 2, (int) (displayHeight* .9),
+                             displayWidth / 2, (int)(displayHeight* .25), 20);
+
+                     //Thread.sleep(2000);
+                 }
+
+                 mMeasureGraphicStats.end();
+             }
+
+            ```
+
+                     
 
     * 可以設定各個 test rule 的 threshold 
       --EX-->  `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
