@@ -100,32 +100,33 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
       * 引用 rule 的 sample code
 
-        1. 測量應用程式的畫面流暢度 Janky Frames
-```java
+         1. 測量應用程式的畫面流暢度 Janky Frames
+            ```java
 
- @Test
- public void Smoothness() throws InterruptedException {
-     // Put operations you want to measure during the test execution here.
+             @Test
+             public void Smoothness() throws InterruptedException {
+                 // Put operations you want to measure during the test execution here.
 
-     // Initialize UiDevice instance
-     mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+                 // Initialize UiDevice instance
+                 mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
 
-     mMeasureGraphicStats.begin();
+                 mMeasureGraphicStats.begin();
 
-     int displayWidth = mDevice.getDisplayWidth();
-     int displayHeight = mDevice.getDisplayHeight();
-     //scroll view
-     for (int i = 0; i <= 4; i++) {
-         mDevice.swipe(displayWidth / 2, (int) (displayHeight* .9),
-                 displayWidth / 2, (int)(displayHeight* .25), 20);
+                 int displayWidth = mDevice.getDisplayWidth();
+                 int displayHeight = mDevice.getDisplayHeight();
+                 //scroll view
+                 for (int i = 0; i <= 4; i++) {
+                     mDevice.swipe(displayWidth / 2, (int) (displayHeight* .9),
+                             displayWidth / 2, (int)(displayHeight* .25), 20);
 
-         //Thread.sleep(2000);
-     }
+                     //Thread.sleep(2000);
+                 }
 
-     mMeasureGraphicStats.end();
- }
+                 mMeasureGraphicStats.end();
+             }
 
-```
+            ```
+ 
 
     * 可以設定各個 test rule 的 threshold 
       --EX-->  `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
