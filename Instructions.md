@@ -101,7 +101,6 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
         1. 測量應用程式的畫面流暢度 Janky Frames
 
-            --EX-->:
                     ```java
 
                      @Test
