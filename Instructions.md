@@ -204,6 +204,7 @@ public class MyPerfTest {
        * 引用 rule 的 sample code
 
          1. 測量應用程式的畫面流暢度 Janky Frames
+
             ```java
 
              @Test
@@ -335,9 +336,7 @@ public static void teardownClass(){
 (*註 ` @AfterClass ` 可視為該次 test 總開關的 “關”，關掉app)
 
 ###Step7.
-
-如果測試遇到建置錯誤 
-
+ 
 測試數據會呈現於 results.xml 中。
 
 ###Step8.
