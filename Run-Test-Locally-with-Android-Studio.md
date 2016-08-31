@@ -85,7 +85,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
   3. `RuleChain`：排序 test rules，排越下面的 test rule 先測量，結果越精準，越不受其他 test rule 影響。  
 
-     --EX-->:
+    
              ```
              @Rule
              public TestRule chain = RuleChain
