@@ -76,6 +76,7 @@ public static final String TARGET_PACKAGE_NAME="package name"
       ``` 
 
     * 可以設定各個 test rule 的 threshold 
+      
       --EX-->:  
 
       `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
