@@ -26,8 +26,6 @@
 
  * 輸入指令 `git clone https://github.com/testcorner/android-perf-testing.git` 取得測試專案,
 
- * 將專案以 Android Studio 開啟。  
-
  * 請使用 ` Android SDK Manager ` 下載以下 Packages：
  
      * Android SDK Build-tools 23.0.3
