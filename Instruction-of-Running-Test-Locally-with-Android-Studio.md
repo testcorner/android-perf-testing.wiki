@@ -66,11 +66,11 @@ public static final String TARGET_PACKAGE_NAME="package name"
   2. 需要自行宣告欲測試的 test rule ( `PerfTestTemplate.java` 51行處可宣告)
      * 目前可用的 test rules
       ```java
-      //測量 response time
+      //測量 response time 單位 millisec
       public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);
-      //測量 jank percentage
+      //測量 jank percentage 單位 percentage
       public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(13);
-      //測量 power consumption
+      //測量 power consumption 單位 mAh
       public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.03);
 
       ``` 
