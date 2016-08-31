@@ -179,4 +179,4 @@ public static void teardownClass(){
 
 ###Step7.
 
-測試數據會呈現於 results.xml 中。
+測試完成後，數據會顯示於 console output。
