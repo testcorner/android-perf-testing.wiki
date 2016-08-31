@@ -4,5 +4,5 @@ Welcome to the android-perf-testing wiki!
 
 [Instruction of Running Test Locally with Android Studio](Instruction of Running Test Locally with Android Studio)
 
-[Battery Stats Rule Usage Instruction](Battery Stats Rule Usage Instruction)
+[Test Rules Usage Instruction](Test Rules Usage Instruction)
 
