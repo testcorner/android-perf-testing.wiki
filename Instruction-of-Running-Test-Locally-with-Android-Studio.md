@@ -39,6 +39,7 @@
      * SDK Platforms Android 6.0 ( Marshmallow ) API 23
 
  * 前往 perftesting 資料夾。
+   
    路徑`app/src/androidTest/java/com/google/android/perftesting`。
  
 [[images/path.png]]
