@@ -40,7 +40,7 @@
 
  * 前往 perftesting 資料夾。
    
-   路徑`app/src/androidTest/java/com/google/android/perftesting`。
+   路徑：`app/src/androidTest/java/com/google/android/perftesting`。
  
 [[images/path.png]]
 
@@ -76,8 +76,9 @@ public static final String TARGET_PACKAGE_NAME="package name"
       ``` 
 
     * 可以設定各個 test rule 的 threshold 
+      --EX-->:  
 
-      --EX-->:  `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
+      `public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(4000);`
 
     * 各個 test case 也可以另行設定該test case 適用的 test rule。
 
