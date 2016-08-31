@@ -85,18 +85,6 @@ public static final String TARGET_PACKAGE_NAME="package name"
 
   3. `RuleChain`：排序 test rules，排越下面的 test rule 先測量，結果越精準，越不受其他 test rule 影響。  
 
-    
-             ```
-             @Rule
-             public TestRule chain = RuleChain
-                      .outerRule(mEnableLogcatDump)
-                      .around(mMeasureGraphicStats)
-                      .around(mMeasureBatteryStats)
-                      .around(mMeasureExecutionTime);
-                       
-             ```
-
-###Step5.
  
 於
 `@Rule`中對所有 **Test method/case** 設置 Response Time、Smoothness 的標準值。
