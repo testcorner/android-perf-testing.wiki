@@ -179,4 +179,6 @@ public static void teardownClass(){
 
 ###Step7.
 
+於 terminal 輸入 `./gradlew runLocalPerfTests`
+
 測試完成後，數據會顯示於 console output。
