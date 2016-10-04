@@ -200,9 +200,12 @@ EX: `./gradlew runLocalPerfTests_(手機ID)`
 perftest template.java中
 
 1. `private static final int LAUNCH_TIMEOUT = 5000;`
-    可以設定打開 app 的時限，如果超果時間測試將失敗並終止。
+    
+    可以設定打開 app 的時限，如果超過設定的時間範圍
+    測試將失敗並終止。
 
 2. `public static Config mConfig = new Config()`
+    
     如果在 `Config.java` 中預設的 package name 已經是當前 testsuite 要測試的 app,
     那麼`public static Config mConfig = new Config()`不須進行修改。
     反之，如果今天欲測試的 app 的 package name 並非與 Config.java 所預先設定的 package name 相同，
