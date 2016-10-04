@@ -182,3 +182,30 @@ public static void teardownClass(){
 於 terminal 輸入 `./gradlew runLocalPerfTests`
 
 測試完成後，數據會顯示於 console output。
+
+## 同時測試多支裝置測試注意事項
+
+1. 於 terminal 輸入 `./gradlew runLocalPerfTests` 時，
+
+如欲針對其中一支裝置進行測試時，請在指令後加上裝置ID
+
+EX: `./gradlew runLocalPerfTests_(手機ID)`
+(裝置使用 usb cable 連結時，於 terminal 輸入 `adb devices` 即可知道裝置 ID)
+
+2. 多支裝置進行測試時，切勿使用同型號，款式的裝置進行測試，以免引想測試數據。
+
+3. 多支裝置進行測試後的測試結果將依照手機ID分為不同的兩筆 xml 檔案。
+
+## 在測試中開啟不同的 app 注意事項
+perftest template.java中
+
+1. `private static final int LAUNCH_TIMEOUT = 5000;`
+    可以設定打開 app 的時限，如果超果時間測試將失敗並終止。
+
+2. `public static Config mConfig = new Config()`
+    如果在 `Config.java` 中預設的 package name 已經是當前 testsuite 要測試的 app,
+    那麼`public static Config mConfig = new Config()`不須進行修改。
+    反之，如果今天欲測試的 app 的 package name 並非與 Config.java 所預先設定的 package name 相同，
+    那麼`public static Config mConfig = new Config()`，需要於 `new Config(新的package name)`，
+    填入新的 packge name。
+
