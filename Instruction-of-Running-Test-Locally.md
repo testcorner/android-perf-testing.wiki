@@ -228,5 +228,5 @@ perftest template.java中
 
    `Config.launch("target packagename",LAUNCH_TIMEOUT)` 我們可於 @BeforeClass 裡修改package name
    
-    , overwrite 預設的 package name 並測試當前修改的package name。
+    overwrite 預設的 package name 並測試當前修改的package name。
 
