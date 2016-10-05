@@ -202,13 +202,18 @@ perftest template.java中
 1. `private static final int LAUNCH_TIMEOUT = 5000;`
     
     可以設定打開 app 的時限，如果超過設定的時間範圍
+    
     測試將失敗並終止。
 
 2. `public static Config mConfig = new Config()`
     
     如果在 `Config.java` 中預設的 package name 已經是當前 testsuite 要測試的 app,
+    
     那麼`public static Config mConfig = new Config()`不須進行修改。
+    
     反之，如果今天欲測試的 app 的 package name 並非與 Config.java 所預先設定的 package name 相同，
+    
     那麼`public static Config mConfig = new Config()`，需要於 `new Config(新的package name)`，
+    
     填入新的 packge name。
 
