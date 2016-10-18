@@ -33,5 +33,13 @@ public class PerfTestTemplate {
 ``` 
 
 於 @BeforeClass 進行開啟 app 的動作，確保他是第一個開始進行的動作。
-`Config.launch(LAUNCH_TIMEOUT);`
+
+```java
+
+ @BeforeClass
+    public static void setupClass() {
+        config.launch(LAUNCH_TIMEOUT);
+    }
+
+```
 
