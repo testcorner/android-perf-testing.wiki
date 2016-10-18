@@ -58,7 +58,7 @@ public Config() {
 ```
 的字串中。
 
-[Package name](https://github.com/testcorner/android-perf-testing/wiki/Config-launch) 說明 
+[Config launch](https://github.com/testcorner/android-perf-testing/wiki/Config-launch) 說明
 
 ###Step4.
 
