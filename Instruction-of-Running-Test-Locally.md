@@ -49,7 +49,12 @@
 (`app/src/androidTest/java/com/google/android/perftesting/Config.java`)
 
 ```java
-public static final String TARGET_PACKAGE_NAME="package name"
+
+public Config() {
+        //Fill up the application's packagename you want to test.
+        this.TARGET_PACKAGE_NAME = "your-target-package-name";
+    }
+
 ```
 的字串中。
 
