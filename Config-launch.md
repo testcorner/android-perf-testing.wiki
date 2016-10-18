@@ -21,7 +21,18 @@ PerfTestTemplate.java 中，` private static final int LAUNCH_TIMEOUT = 5000;` �
 
 每個 testsuite 裡，都必須在 @ClassRule 中宣告 `public static Config mConfig = new Config();`。
 
-如果在這個 testsuite 中，想測試的 app 與預先設定在 Config.java 的有所不同，可在宣告 `public static Config mConfig = new Config();` 時，於等候右邊 new Config() 的括號裡填寫新的 package name。
+如果在這個 testsuite 中，想測試的 app 與預先設定在 Config.java 的有所不同，可在 @ClassRule 更改 package name
+```java
+public class PerfTestTemplate {
+
+    private static final int LAUNCH_TIMEOUT = 5000;
+
+    @ClassRule
+    public static Config config = new Config();
+
+``` 
+
+時，於等候右邊 new Config() 的括號裡填寫新的 package name。
 
 於 @BeforClass 進行開啟 app 的動作，確保他是第一個開始進行的動作。
 `Config.launch(LAUNCH_TIMEOUT);`
