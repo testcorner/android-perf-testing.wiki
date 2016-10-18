@@ -199,9 +199,11 @@ public static void teardownClass(){
 EX: `./gradlew runLocalPerfTests_(手機ID)`
 (裝置使用 usb cable 連結時，於 terminal 輸入 `adb devices` 即可知道裝置 ID)
 
-2. 多支裝置進行測試時，切勿使用同型號，款式的裝置進行測試，以免引想測試數據。
+2. 多支裝置進行測試時，切勿使用同型號，款式的裝置進行測試，以免影響測試數據。
 
 3. 多支裝置進行測試後的測試結果將依照手機ID分為不同的兩筆 xml 檔案。
+
+4. 如果連結多隻裝置而不指定特定裝置進行測試的話，會依序進行測試，不會同步進行。
 
 ## 在測試中開啟不同的 app 注意事項
 perftest template.java中
