@@ -58,6 +58,8 @@ public Config() {
 ```
 的字串中。
 
+[Package name](https://github.com/testcorner/android-perf-testing/wiki/Config-launch) 說明 
+
 ###Step4.
 
 於 PerfTestTemplate.java 中
