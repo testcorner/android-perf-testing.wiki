@@ -28,11 +28,9 @@ public class PerfTestTemplate {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     @ClassRule
-    public static Config config = new Config();
-
+    public static Config config = new Config(New Package Name);
+}
 ``` 
-
-時，於等候右邊 new Config() 的括號裡填寫新的 package name。
 
 於 @BeforClass 進行開啟 app 的動作，確保他是第一個開始進行的動作。
 `Config.launch(LAUNCH_TIMEOUT);`
