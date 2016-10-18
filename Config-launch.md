@@ -28,7 +28,7 @@ public class PerfTestTemplate {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     @ClassRule
-    public static Config config = new Config(New Package Name);
+    public static Config config = new Config("New-Package-Name");
 }
 ``` 
 
