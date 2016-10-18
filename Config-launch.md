@@ -38,8 +38,20 @@ public class PerfTestTemplate {
 
  @BeforeClass
     public static void setupClass() {
+
         config.launch(LAUNCH_TIMEOUT);
     }
 
 ```
+
+於 @AfterClass 進行關閉 app 的動作。
+
+```
+ @AfterClass
+    public static void teardownClass() throws RemoteException {
+        
+        config.close(LAUNCH_TIMEOUT);
+    }
+```
+
 
