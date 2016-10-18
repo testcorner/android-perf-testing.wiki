@@ -46,7 +46,7 @@ public class PerfTestTemplate {
 
 於 @AfterClass 進行關閉 app 的動作。
 
-```
+```java
  @AfterClass
     public static void teardownClass() throws RemoteException {
         
