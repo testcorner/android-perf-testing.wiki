@@ -356,6 +356,18 @@ Prerequisites: 請先安裝
 
 於 Jenkins 建立一個 "Free-style Software Project" 
 
+  1. 點選 Management Jenkins。 
+
+  1. 點選 Configuration。 
+
+  1. 點選 pubic attributes。
+ 
+  1. 點選環境變數。
+
+  1. 新增 `ANDROID_HOME`。
+
+  1. 路徑 `指向sdk`
+
   1. `Source Code Management` 點選 `Git`
 
   2. 輸入 `Repository URL`
