@@ -114,6 +114,12 @@ public class PerfTestTemplate {
         `@Repeat(time = 設定的時間)`
         時間單位為毫秒
 
+注意事項：
+       1.如果在設定時間內，仍有測試動作還沒完成，測試將繼續，直到該次測試完成為止
+         數據也將保留。
+         EX:假定我設定50秒，但當時間走完時，最後一次測試執行到一半，會繼續測試直到結束為止。
+       2.@Before @After將會重複執行。  
+
 ```java
 
 public class PerfTestTemplate {
