@@ -14,7 +14,7 @@ public class BatterySample {
     public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.02);
 
     @Test
-   public void actionRepeat() {
+    public void actionRepeat() {
 
        mMeasureBatteryStats.begin();
 
@@ -40,7 +40,7 @@ public class ExecTimeSample {
     public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(3000);
 
     @Test
-   public void turnPage() {
+    public void turnPage() {
 
        mMeasureExecutionTime.begin();
 
