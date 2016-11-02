@@ -10,9 +10,8 @@
 ```java
 public class BatterySample {
 
+    @Rule
     public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.02);
-
-
 
     @Test
    public void actionRepeat() {
@@ -39,7 +38,6 @@ public class ExecTimeSample {
 
     @Rule
     public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(3000);
-
 
     @Test
    public void turnPage() {
@@ -72,15 +70,12 @@ public class SmoothnessSample {
     @Test
     public void flingGesture() {
 
-
         mMeasureGraphicStats.begin();
 
         //put your test case here
 
         mMeasureGraphicStats.end();
-
     }
-
 }
 ```
 
@@ -97,7 +92,7 @@ public class SmoothnessSample {
 
 public class PerfTestTemplate {
 
-    @ClassRule
+    @Rule
     public EnableLogcatDump mEnableLogcatDump = new EnableLogcatDump();
 
 }
@@ -120,23 +115,20 @@ public class PerfTestTemplate {
          數據也將保留。
          EX:假定我設定50秒，但當時間走完時，最後一次測試執行到一半，會繼續測試直到結束為止。
        
-       2.@Before @After將會重複執行。  
+       2.@Before 到 @After 之間將會重複執行。  
 
 ```java
 
 public class PerfTestTemplate {
 
-    @ClassRule
+    @Rule
     public RepeatRule mRepeatRule = new RepeatRule();
 
     @Test
     @Repeat(time=5000)
     public void sample() {
 
-
         //put your test case here
-
     }
-
 }
 ```
