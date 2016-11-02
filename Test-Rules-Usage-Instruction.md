@@ -107,7 +107,7 @@ public class PerfTestTemplate {
 
 ##Repeat Rule
 
-使用情境：設定時間重複執行同一個 test case
+使用情境：設定時間，重複執行同一個 test case
 
 引用方法：宣告 RepeatRule 的 Rule
         在 test case 的 @Test 後加上
