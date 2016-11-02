@@ -1,5 +1,3 @@
-##Test Rule Usage
-
 ##Battery Stats Test Rule
 
 使用情境：欲測試手機應用程式耗電量時使用
