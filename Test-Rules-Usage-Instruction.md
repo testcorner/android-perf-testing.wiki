@@ -11,16 +11,16 @@
 public class BatterySample {
 
     @Rule
-    public MeasureBatteryStats mMeasureBatteryStats = new MeasureBatteryStats(0.02);
+    public EnableBatteryStats mEnableBatteryStats = new EnableBatteryStats(0.05);
 
     @Test
     public void actionRepeat() {
 
-       mMeasureBatteryStats.begin();
+       mEnableBatteryStats.begin();
 
        //put your test case here
 
-       mMeasureBatteryStats.end();
+       mEnableBatteryStats.end();
    }
 }
 ```
@@ -37,16 +37,15 @@ public class BatterySample {
 public class ExecTimeSample {
 
     @Rule
-    public MeasureExecutionTime mMeasureExecutionTime = new MeasureExecutionTime(3000);
-
+    public EnableExecutionTime mEnableExecutionTime = new EnableExecutionTime(3000);
     @Test
     public void turnPage() {
 
-       mMeasureExecutionTime.begin();
+       mEnableExecutionTime.begin();
 
        //put your test case here
 
-       mMeasureExecutionTime.end();
+       mEnableExecutionTime.end();
    }
 }
 ```
@@ -65,16 +64,15 @@ public class ExecTimeSample {
 public class SmoothnessSample {
 
     @Rule
-    public MeasureGraphicStats mMeasureGraphicStats = new MeasureGraphicStats(10);
-
+    public EnableGraphicStats mEnableGraphicStats = new EnableGraphicStats(10);
     @Test
     public void flingGesture() {
 
-        mMeasureGraphicStats.begin();
+        mEnableGraphicStats.begin();
 
         //put your test case here
 
-        mMeasureGraphicStats.end();
+        mEnableGraphicStats.end();
     }
 }
 ```
