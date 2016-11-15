@@ -98,14 +98,14 @@ public class PerfTestTemplate {
 ```
 -----------------------------------------------------------------
 
-##Repeat Rule
+##Repeat Test Case Rule
 
 使用情境：設定時間，重複執行同一個 test case
 
 引用方法：宣告 RepeatRule 的 Rule
         在 test case 的 @Test 後加上
         `@Repeat(time = 設定的時間)`
-        時間單位為毫秒
+        時間單位為秒
 
 注意事項：
        
@@ -123,10 +123,50 @@ public class PerfTestTemplate {
     public RepeatRule mRepeatRule = new RepeatRule();
 
     @Test
-    @Repeat(time=5000)
+    @Repeat(time=50)
     public void sample() {
 
         //put your test case here
     }
 }
+```
+
+-----------------------------------------------------------------
+
+## Repeat Test Suite Rule
+
+使用情境：設定時間，重複執行同一個 test suite
+
+引用方法：宣告 `public static EnableRepeatSuite repeatRule = new EnableRepeatSuite(60);`
+          
+         所帶的參數是設定的時距(單位：秒)。
+
+注意事項：
+         
+        1. 
+        `@Suite.SuiteClasses({ExecTimeSample.class, SmoothnessSample.class})`
+
+        括號 `({})` 裡所放的 test class 會依照放置先後順序執行。
+
+        2.
+        考慮到如果不把 Launch app 是間隔出來的話，每次重複執行測試的時候，都會執行重複開啟 app 的動作，因此
+
+        可將 Launch app 的動作隔出來，不加上 EnableRepeatSuite 的 Rule 即可。
+
+        3. 
+        欲指定特定 Suite 進行測試 `-Pselect=FILE DIRECTORY.FILE NAME`
+  
+        FILE DIRECTORY => com/google/android/perftesting 資料夾的下一層需指定。  
+
+```java
+
+@RunWith(Suite.class)
+@Suite.SuiteClasses({ExecTimeSample.class, SmoothnessSample.class})
+public class TestSuite {
+
+    @ClassRule
+    public static EnableRepeatSuite repeatRule = new EnableRepeatSuite(60);
+
+}
+
 ```
