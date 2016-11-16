@@ -144,7 +144,7 @@ public class PerfTestTemplate {
 注意事項：
          
         1. 
-        `@Suite.SuiteClasses({ExecTimeSample.class, SmoothnessSample.class})`
+        @Suite.SuiteClasses({ExecTimeSample.class, SmoothnessSample.class})
 
         括號 `({})` 裡所放的 test class 會依照放置先後順序執行。
 
